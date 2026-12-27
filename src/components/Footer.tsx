@@ -1,0 +1,61 @@
+import { ArrowUpRight } from 'lucide-react';
+import { PROFILE } from '../data/profile';
+import { isMailtoUrl, isSafeHref } from '../lib/validation';
+import type { Category, LinkRecord } from '../types/database';
+
+interface FooterProps {
+  categories?: Category[];
+  links?: LinkRecord[];
+}
+
+export function Footer({ categories = [], links = [] }: FooterProps) {
+  const socialCategoryIds = new Set(
+    categories
+      .filter((c) => c.slug.includes('social') || c.slug.includes('contact'))
+      .map((c) => c.id),
+  );
+
+  const quickSocialLinks = links.filter((link) => {
+    if (!isSafeHref(link.url)) return false;
+    const lowerUrl = link.url.toLowerCase();
+    return (
+      socialCategoryIds.has(link.category_id) ||
+      lowerUrl.includes('github.com/') ||
+      lowerUrl.includes('linkedin.com/')
+    );
+  });
+
+  const year = new Date().getFullYear();
+
+  return (
+    <footer className="flex flex-col gap-3 border-t border-[var(--border-subtle)] bg-[var(--bg-panel)] px-5 py-5 text-xs text-[var(--text-secondary)] sm:flex-row sm:items-center sm:justify-between sm:px-8">
+      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono">
+        <span className="text-[var(--text-primary)]">{PROFILE.brand}</span>
+        <span aria-hidden="true" className="text-[var(--text-muted)]">
+          ·
+        </span>
+        <span>© {year} {PROFILE.name}</span>
+      </div>
+
+      {quickSocialLinks.length > 0 && (
+        <nav aria-label="Quick social links" className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+          {quickSocialLinks.slice(0, 5).map((link) => {
+            const mailto = isMailtoUrl(link.url);
+            return (
+              <a
+                key={`footer-${link.id}`}
+                href={link.url}
+                target={mailto ? undefined : '_blank'}
+                rel={mailto ? undefined : 'noopener noreferrer'}
+                className="inline-flex items-center gap-0.5 font-mono text-xs text-[var(--text-secondary)] transition-colors hover:text-[var(--accent)] whitespace-nowrap"
+              >
+                {link.title.replace(/\s*\[Placeholder\]/i, '')}
+                {!mailto && <ArrowUpRight className="h-3 w-3" aria-hidden="true" />}
+              </a>
+            );
+          })}
+        </nav>
+      )}
+    </footer>
+  );
+}

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#090D0B"/>
+  <rect x="56" y="56" width="1088" height="518" rx="16" fill="#111A14" stroke="#223529" stroke-width="2"/>
+  <line x1="56" y1="120" x2="1144" y2="120" stroke="#1E2E24" stroke-width="2"/>
+  <circle cx="96" cy="88" r="7" fill="#32473B"/>
+  <circle cx="122" cy="88" r="7" fill="#32473B"/>
+  <circle cx="148" cy="88" r="7" fill="#70D997"/>
+  <text x="184" y="95" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="22" fill="#81958A" letter-spacing="2">SARANG.SYS</text>
+  <text x="108" y="232" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="26" fill="#70D997">user@sarang:~$ whoami</text>
+  <text x="108" y="330" font-family="system-ui, -apple-system, sans-serif" font-size="78" font-weight="600" fill="#E1EAE3">Sarang R N</text>
+  <text x="108" y="392" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="26" fill="#81958A">MCA Graduate - Software Development - Machine Learning</text>
+  <line x1="108" y1="448" x2="1092" y2="448" stroke="#1E2E24" stroke-width="1.5"/>
+  <text x="108" y="498" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="22" fill="#81958A">Portfolio · Projects · Resume · Certificates · Links</text>
+  <text x="1092" y="498" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="22" fill="#70D997">sarangrn.vercel.app</text>
+</svg>
